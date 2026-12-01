@@ -1,6 +1,6 @@
 const {WebSocket} = require("ws");
 const { loopedIncrement } = require("../utils/array");
-const { checkHexes, acquireSurroundingHexes } = require("../utils/hexes");
+const { checkHexes, acquireSurroundingHexes, findHexArray } = require("../utils/hexes");
 
 function startGame(ws, data, rooms, hexaArray) {
     const { id, roomId } = data.payload;
@@ -102,4 +102,18 @@ function checkColour(ws, data, rooms) {
     client.colour = colour;
 }
 
-module.exports = { startGame, confirmPlayerPosition, checkColour };
+function handleHexDelete(ws, data, rooms, hexaArray) {
+    const { id, roomId, targetHex } = data.payload;
+    const room = rooms.find(room => room.roomId === roomId);
+
+    if (room.currentClient.id !== id) { return; }
+    const [array, isEven] = findHexArray(targetHex, hexaArray);
+    if (array === null) { return; }
+
+    const hexIndex = array.findIndex(hex => Math.round(hex.xValue) === Math.round(targetHex.xValue - 10));
+    array[hexIndex] = null;
+
+    console.log(array);
+}
+
+module.exports = { startGame, confirmPlayerPosition, checkColour, handleHexDelete };

@@ -21,8 +21,35 @@ function checkHexes(targetHex, hexesArray, id, roomId, rooms) {
 
 function acquireSurroundingHexes(selectedHex, hexaArray) {
     const hexArray = []
-    const yPos = selectedHex ? Math.round(selectedHex.yValue) : null;
-    let isEven = false
+
+    const [array, isEven] = findHexArray(selectedHex, hexaArray);
+    if (array === null) { return; }
+
+    const id = array.findIndex(hex => hex !== null && hex.xValue === selectedHex.xValue);
+    const arrayId = hexaArray.indexOf(array)
+
+    const arrayAbove = hexaArray[arrayId - 1]
+    const arrayBelow = hexaArray[arrayId + 1]
+
+    hexArray.push(array[id - 1]);
+    hexArray.push(array[id + 1]);
+    hexArray.push(arrayAbove ? arrayAbove[id] : null);
+    hexArray.push(arrayBelow ? arrayBelow[id] : null);
+
+    if (isEven) {
+        hexArray.push(arrayAbove ? arrayAbove[id - 1] : null);
+        hexArray.push(arrayAbove ? arrayAbove[id + 1] : null);
+    } else {
+        hexArray.push(arrayBelow ? arrayBelow[id - 1] : null);
+        hexArray.push(arrayBelow ? arrayBelow[id + 1] : null);
+    }
+
+    return hexArray;
+}
+
+function findHexArray(targetHex, hexaArray) {
+    const yPos = targetHex ? Math.round(targetHex.yValue - 5) : null;
+
     for (const array of hexaArray) {
         const hexodd = array[1]
         const hexeven = array[0]
@@ -31,31 +58,11 @@ function acquireSurroundingHexes(selectedHex, hexaArray) {
         const checkEvenYValue = hexeven ? Math.round(hexeven.yValue) === yPos : false;
 
         if (checkOddYValue || checkEvenYValue) {
-            isEven = checkEvenYValue;
-            const id = array.findIndex(hex => hex !== null && hex.xValue === selectedHex.xValue);
-            const arrayId = hexaArray.indexOf(array)
-
-            const arrayAbove = hexaArray[arrayId - 1]
-            const arrayBelow = hexaArray[arrayId + 1]
-
-            hexArray.push(array[id - 1]);
-            hexArray.push(array[id + 1]);
-            hexArray.push(arrayAbove ? arrayAbove[id] : null);
-            hexArray.push(arrayBelow ? arrayBelow[id] : null);
-
-            if (isEven) {
-                hexArray.push(arrayAbove ? arrayAbove[id - 1] : null);
-                hexArray.push(arrayAbove ? arrayAbove[id + 1] : null);
-            } else {
-                hexArray.push(arrayBelow ? arrayBelow[id - 1] : null);
-                hexArray.push(arrayBelow ? arrayBelow[id + 1] : null);
-            }
-
-            break;
+            return [array, checkEvenYValue];
         }
     }
 
-    return hexArray;
+    return [null, null];
 }
 
-module.exports = { checkHexes, acquireSurroundingHexes };
+module.exports = { checkHexes, acquireSurroundingHexes, findHexArray };

@@ -8,7 +8,8 @@ const { setup,
     reconnect,
     closeAndRemoveClient,
     acquireHexaGrid} = require("./handlers/connection.handler");
-const { startGame, confirmPlayerPosition, checkColour } = require("./handlers/game.handler");
+
+const { startGame, confirmPlayerPosition, checkColour, handleHexDelete } = require("./handlers/game.handler");
 
 const { redirectMousePositions} = require("./handlers/mousepositions.handler");
 const { joinRoom,
@@ -57,7 +58,8 @@ wss.on("connection", (ws) => {
 
                 // gameplay
                 case "UPDATE_MOUSE_POSITION": { redirectMousePositions(ws, data, rooms); break; }
-                case "SEND_PLAYER_POSITION": { confirmPlayerPosition(ws, data, rooms, hexaArray); break;}
+                case "SEND_PLAYER_POSITION": { confirmPlayerPosition(ws, data, rooms, hexaArray); break; }
+                case "DELETE_TILE": { handleHexDelete(ws, data, rooms, hexaArray); break; }
             }
 
         } catch (error) {
