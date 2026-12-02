@@ -55,6 +55,7 @@ function confirmPlayerPosition(ws, data, rooms, hexaArray) {
 
         const hexArray = acquireSurroundingHexes(currentPos, hexaArray);
         const isMovable = checkHexes(targetPos, hexArray, id, roomId, rooms);
+
         if (isMovable) {
             const targetIndex = room.clients.findIndex(client => client.id === room.currentClient.id);
             room.currentClient = loopedIncrement(room.clients, targetIndex);
@@ -112,8 +113,6 @@ function handleHexDelete(ws, data, rooms, hexaArray) {
 
     const hexIndex = array.findIndex(hex => Math.round(hex.xValue) === Math.round(targetHex.xValue - 10));
     array[hexIndex] = null;
-
-    console.log(array);
 }
 
 module.exports = { startGame, confirmPlayerPosition, checkColour, handleHexDelete };

@@ -454,7 +454,7 @@
 
     function acquireSurroundingHexes(selectedHex) {
         const hexArray = []
-        const yPos = selectedHex ? Math.round(selectedHex.y) - 5 : null; // 5 cuz the y (and x but x doesnt matter) values are offsetted
+        const yPos = selectedHex ? Math.round(selectedHex.yValue) - 5 : null; // 5 cuz the y (and x but x doesnt matter) values are offsetted
         let isEven = false
         for (const array of hexPosArray) {
             const hexodd = array[1]
@@ -465,7 +465,7 @@
 
             if (checkOddYValue || checkEvenYValue) {
                 isEven = checkEvenYValue;
-                const id = array.findIndex(hex => hex !== null && hex.xValue === selectedHex.x - 10);
+                const id = array.findIndex(hex => hex !== null && hex.xValue === selectedHex.xValue - 10);
                 const arrayId = hexPosArray.indexOf(array)
 
                 const arrayAbove = hexPosArray[arrayId - 1]
