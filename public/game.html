@@ -374,7 +374,6 @@
 
                 case "SEND_PLAYER_POSITION": {
                     const { targetPos, playerColor, id } = data.payload;
-                    console.log(data)
                     if (id === me) {
                         currentPlayerPosition = targetPos;
                     } else {
@@ -409,7 +408,6 @@
 
                 case "DELETE_HEX": {
                     const { array, arrayIndex } = data.payload;
-                    console.log(array, arrayIndex);
                 }
 
 
@@ -453,7 +451,7 @@
         for (const hex of hexesArray) {
             if (typeof hex === "undefined") { continue; }
             if (hex === null) { continue; }
-            if (Math.round(selectedHex.xValue - 10) === Math.round(hex.xValue) && Math.round(selectedHex.yValue - 5) === Math.round(hex.yValue)) {
+            if (Math.round(selectedHex.xValue) === Math.round(hex.xValue) && Math.round(selectedHex.yValue) === Math.round(hex.yValue)) {
                 return(hex)
             }
         }
@@ -470,15 +468,10 @@
             const checkOddYValue = hexodd ? Math.round(hexodd.yValue) === yPos : false;
             const checkEvenYValue = hexeven ? Math.round(hexeven.yValue) === yPos : false;
 
-            console.log(Math.round(hexeven.yValue), Math.round(hexodd.yValue), yPos)
-
             if (checkOddYValue || checkEvenYValue) {
                 isEven = checkEvenYValue;
                 const id = array.findIndex(hex => hex !== null && hex.xValue === selectedHex.xValue);
                 const arrayId = hexPosArray.indexOf(array)
-
-                console.log("id: ", id)
-                console.log("arrayId: ", arrayId);
 
                 const arrayAbove = hexPosArray[arrayId - 1]
                 const arrayBelow = hexPosArray[arrayId + 1]
@@ -544,7 +537,7 @@
         if (otherPlayerPositions.length === 0) { return; }
 
         for (const { pos, playerColor } of otherPlayerPositions) {
-            drawPlayer(fctx, pos.xValue + 10, pos.yValue + 5, playerColor.base);
+            drawPlayer(fctx, pos.xValue, pos.yValue, playerColor.base);
         }
     }
 

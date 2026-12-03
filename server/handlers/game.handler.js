@@ -42,10 +42,10 @@ function confirmPlayerPosition(ws, data, rooms, hexaArray) {
     const self = room.clients.find(client => client.id === id);
 
     const spawnPositions = [
-        { xValue: 30, yValue: 30 },
-        { xValue: 840, yValue: 30.000000000000004 },
-        { xValue: 30, yValue: 601.5767664977295 },
-        { xValue: 840, yValue: 601.5767664977295 }
+        { xValue: 40, yValue: 35 },
+        { xValue: 850, yValue: 35.000000000000004 },
+        { xValue: 40, yValue: 606.5767664977295 },
+        { xValue: 850, yValue: 606.5767664977295 }
     ]
 
     const isSpawnPosition = checkHexes(targetPos, spawnPositions, id, roomId, rooms)
@@ -120,7 +120,6 @@ function handleHexDelete(ws, data, rooms, hexaArray) {
         payload: { array: array, arrayIndex: arrayIndex },
     }
 
-    console.log("delete")
     ws.send(JSON.stringify(deleteHex));
 }
 

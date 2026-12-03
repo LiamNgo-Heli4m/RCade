@@ -48,7 +48,7 @@ function acquireSurroundingHexes(selectedHex, hexaArray) {
 }
 
 function findHexArray(targetHex, hexaArray) {
-    const yPos = targetHex ? Math.round(targetHex.yValue - 5) : null;
+    const yPos = targetHex ? Math.round(targetHex.yValue) : null;
 
     for (const array of hexaArray) {
         const hexodd = array[1]
