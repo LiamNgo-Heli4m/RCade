@@ -48,7 +48,7 @@ function acquireSurroundingHexes(selectedHex, hexaArray) {
 }
 
 function findHexArray(targetHex, hexaArray) {
-    const yPos = targetHex ? Math.round(targetHex.yValue) : null;
+    const yPos = targetHex ? Math.round(targetHex.yValue - 5) : null;
 
     for (const array of hexaArray) {
         const hexodd = array[1]
@@ -56,8 +56,6 @@ function findHexArray(targetHex, hexaArray) {
 
         const checkOddYValue = hexodd ? Math.round(hexodd.yValue) === yPos : false;
         const checkEvenYValue = hexeven ? Math.round(hexeven.yValue) === yPos : false;
-
-        console.log(Math.round(hexodd.yValue), Math.round(hexeven.yValue), yPos)
 
         if (checkOddYValue || checkEvenYValue) {
             return [array, checkEvenYValue];

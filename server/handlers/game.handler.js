@@ -111,8 +111,17 @@ function handleHexDelete(ws, data, rooms, hexaArray) {
     const [array, isEven] = findHexArray(targetHex, hexaArray);
     if (array === null) { return; }
 
+    const arrayIndex = hexaArray.findIndex(arr => arr === array);
     const hexIndex = array.findIndex(hex => Math.round(hex.xValue) === Math.round(targetHex.xValue - 10));
     array[hexIndex] = null;
+
+    const deleteHex = {
+        type: "DELETE_HEX",
+        payload: { array: array, arrayIndex: arrayIndex },
+    }
+
+    console.log("delete")
+    ws.send(JSON.stringify(deleteHex));
 }
 
 module.exports = { startGame, confirmPlayerPosition, checkColour, handleHexDelete };

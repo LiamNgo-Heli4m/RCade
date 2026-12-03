@@ -266,7 +266,7 @@
 
     canvasFront.addEventListener("pointermove", (e) => {
         const closestHex = checkMousePosition(e)
-        currentHoveredHex = closestHex ? { xValue: closestHex.xValue + 10, yValue: closestHex.yValue + 5, color: selectedPallete.hover } : null;
+        currentHoveredHex = closestHex ? { xValue: closestHex.xValue, yValue: closestHex.yValue, color: selectedPallete.hover } : null;
         const positionData = {
             type: "UPDATE_MOUSE_POSITION",
             payload: { id: me, x: e.offsetX, y: e.offsetY, colour: dotColour, name: username, hoveredHex: currentHoveredHex, clientRoomId: roomId },
@@ -374,6 +374,7 @@
 
                 case "SEND_PLAYER_POSITION": {
                     const { targetPos, playerColor, id } = data.payload;
+                    console.log(data)
                     if (id === me) {
                         currentPlayerPosition = targetPos;
                     } else {
@@ -403,6 +404,12 @@
                     paletteCopy.splice(index, 1)
 
                     selectedPallete = paletteCopy[Math.floor(Math.random() * paletteCopy.length)];
+                    break;
+                }
+
+                case "DELETE_HEX": {
+                    const { array, arrayIndex } = data.payload;
+                    console.log(array, arrayIndex);
                 }
 
 
@@ -417,7 +424,7 @@
         if (currentHoveredHex === null) { return; }
 
         selectedHex = currentHoveredHex;
-        const clickOnPlayer = Math.round(selectedHex.xValue - 10) === Math.round(currentPlayerPosition.xValue) && Math.round(selectedHex.yValue - 5) === Math.round(currentPlayerPosition.yValue)
+        const clickOnPlayer = Math.round(selectedHex.xValue) === Math.round(currentPlayerPosition.xValue) && Math.round(selectedHex.yValue) === Math.round(currentPlayerPosition.yValue)
         if (clickOnPlayer) {
             moveableHexes = acquireSurroundingHexes(selectedHex);
         } else {
@@ -454,7 +461,7 @@
 
     function acquireSurroundingHexes(selectedHex) {
         const hexArray = []
-        const yPos = selectedHex ? Math.round(selectedHex.yValue) - 5 : null; // 5 cuz the y (and x but x doesnt matter) values are offsetted
+        const yPos = selectedHex ? Math.round(selectedHex.yValue) : null; // 5 cuz the y (and x but x doesnt matter) values are offsetted
         let isEven = false
         for (const array of hexPosArray) {
             const hexodd = array[1]
@@ -463,10 +470,15 @@
             const checkOddYValue = hexodd ? Math.round(hexodd.yValue) === yPos : false;
             const checkEvenYValue = hexeven ? Math.round(hexeven.yValue) === yPos : false;
 
+            console.log(Math.round(hexeven.yValue), Math.round(hexodd.yValue), yPos)
+
             if (checkOddYValue || checkEvenYValue) {
                 isEven = checkEvenYValue;
-                const id = array.findIndex(hex => hex !== null && hex.xValue === selectedHex.xValue - 10);
+                const id = array.findIndex(hex => hex !== null && hex.xValue === selectedHex.xValue);
                 const arrayId = hexPosArray.indexOf(array)
+
+                console.log("id: ", id)
+                console.log("arrayId: ", arrayId);
 
                 const arrayAbove = hexPosArray[arrayId - 1]
                 const arrayBelow = hexPosArray[arrayId + 1]
@@ -507,10 +519,10 @@
             drawHexagon( fctx, hexobj.x, hexobj.y, hexobj.color, true );
         }
         for (const hex of moveableHexes) {
-            if (hex) { drawHexagon(fctx, hex.xValue + 10, hex.yValue + 5, selectedPallete.light, true); }
+            if (hex) { drawHexagon(fctx, hex.xValue, hex.yValue, selectedPallete.light, true); }
         }
         if (currentHoveredHex) { drawHexagon(fctx, currentHoveredHex.xValue, currentHoveredHex.yValue, selectedPallete.hover, true); }
-        if (currentPlayerPosition) { drawPlayer(fctx, currentPlayerPosition.xValue + 10, currentPlayerPosition.yValue + 5, selectedPallete.base); }
+        if (currentPlayerPosition) { drawPlayer(fctx, currentPlayerPosition.xValue, currentPlayerPosition.yValue, selectedPallete.base); }
         drawOtherPlayerPositions()
         drawOtherMice()
         requestAnimationFrame(draw);
@@ -542,7 +554,7 @@
             if (y + r * 4 > height) {
                 for (let x = r, j = 0; x + r < width; x += r * (1 + Math.cos(a)), 1 ** j++ * r * Math.sin(a)) {
                     if (j % 2 === 0) {
-                        const posObj = {xValue: x, yValue: y}
+                        const posObj = {xValue: x + 10, yValue: y + 5}
                         currentRow.push(posObj)
                         drawHexagon(bctx, x + 10, y + 5, selectedPallete.hover, false);
                     } else {
@@ -556,7 +568,7 @@
 
             for (let x = r, j = 0; x + r < width; x += r * (1 + Math.cos(a)), y += (-1) ** j++ * r * Math.sin(a)) {
 
-                const posObj = {xValue: x, yValue: y}
+                const posObj = {xValue: x + 10, yValue: y + 5}
                 currentRow.push(posObj)
                 drawHexagon(bctx, x + 10, y + 5, selectedPallete.hover, false);
             }
