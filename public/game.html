@@ -240,6 +240,8 @@
     let currentPlayerPosition = null;
     let otherPlayerPositions = []
 
+    let deletedHexes = [ ]
+
     const playerColorPalettes = [
         { base: "#D32F2F", light: "#FF8A80", hover: "#FFCDD2" },
         { base: "#1976D2", light: "#64B5F6", hover: "#BBDEFB" },
@@ -407,7 +409,9 @@
                 }
 
                 case "DELETE_HEX": {
-                    const { array, arrayIndex } = data.payload;
+                    const { hex } = data.payload;
+
+                    deletedHexes.push(hex);
                 }
 
 
@@ -517,6 +521,9 @@
         if (currentHoveredHex) { drawHexagon(fctx, currentHoveredHex.xValue, currentHoveredHex.yValue, selectedPallete.hover, true); }
         if (currentPlayerPosition) { drawPlayer(fctx, currentPlayerPosition.xValue, currentPlayerPosition.yValue, selectedPallete.base); }
         drawOtherPlayerPositions()
+        for (const hex of deletedHexes ) {
+            drawHexagon(bctx, hex.xValue, hex.yValue, "#c7c7c7", true);
+        }
         drawOtherMice()
         requestAnimationFrame(draw);
     }
@@ -577,7 +584,7 @@
         }
         ctx.closePath();
         if (fill) {
-            fctx.fillStyle = color;
+            ctx.fillStyle = color;
             ctx.fill()
         }
         ctx.lineWidth = 3;
