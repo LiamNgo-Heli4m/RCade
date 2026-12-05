@@ -214,6 +214,7 @@
     const createButton = document.getElementById("createRoomButton");
     const joinByCodeButton = document.getElementById("joinByCodeButton");
     const roomId = document.getElementById("roomCode");
+    const roomCodeForm = document.getElementById("roomCodeForm");
 
     function cancelUsername(event) {
         event.preventDefault();
@@ -260,7 +261,7 @@
                 case "RETURN_ROOM_ID":
                     const { id } = data.payload;
                     sessionStorage.setItem("roomId", id);
-                    window.location.href = "game.html";
+                    window.location.href = "game/game.html";
                     break;
                 case "CONFIRM_JOIN_ROOM":
                     const { roomId } = data.payload;
@@ -268,13 +269,22 @@
                     sessionStorage.setItem("id", me)
                     sessionStorage.setItem("roomId", roomId)
                     sessionStorage.setItem("previousSocket", socket)
-                    window.location.href = "game.html";
+                    window.location.href = "game/game.html";
                     break;
             }
         } catch (e) {
             console.log("Failed to parse incoming message:", error);
         }
     });
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+    })
+
+    roomCodeForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        onCreateRoom()
+    })
 
     joinByCodeButton.addEventListener("mouseover", (e) => {
         joinByCodeButton.classList.add("buttonHover");

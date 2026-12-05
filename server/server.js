@@ -22,7 +22,7 @@ const PORT = 3000;
 
 app.use(express.static(path.join(__dirname, "..", "public"))); // i believe this is for images
 app.get("/", (req, res) => { res.sendFile(path.join(__dirname, "..", "public", "index.html")); })
-app.get("/game.html", (req, res) => { res.sendFile(path.join(__dirname, "..",  "public", "game.html")); })
+app.get("/game.html", (req, res) => { res.sendFile(path.join(__dirname, "..",  "public", "game", "game.html")); })
 
 const server = http.createServer(app)
 const wss = new WebSocketServer({ server });
