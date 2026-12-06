@@ -8,6 +8,8 @@ const bctx = canvasBack.getContext("2d");
 const canvasFront = document.getElementById("canvasFront");
 const fctx = canvasFront.getContext("2d")
 
+let mouseOverCanvas = false;
+
 const others = {};
 const socket = new WebSocket(location.origin.replace("http", "ws"));
 const username = sessionStorage.getItem("username");
@@ -425,6 +427,14 @@ function checkMousePosition(event) {
 function calculatePointDistance(x1, y1, x2, y2) {
     return Math.sqrt((x2 - x1)**2 + (y2 - y1)**2);
 }
+
+canvasFront.addEventListener("mouseover", (e) => {
+    mouseOverCanvas = true;
+})
+
+canvasFront.addEventListener("mouseout", (e) => {
+    mouseOverCanvas = false;
+})
 
 startButton.addEventListener("mouseover", (e) => {
     if (!isOwner) { return; }

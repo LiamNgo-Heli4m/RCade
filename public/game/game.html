@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 
     <script src="game.js" defer></script>
+    <script src="windows.js" defer></script>
     <style>
         html, body {
             overflow: hidden;
@@ -126,7 +127,7 @@
             display: flex;
             flex-direction: column;
             height: 100vh;
-            z-index: 10000;
+            z-index: 1000;
 
             pointer-events: none;
         }
@@ -167,9 +168,71 @@
             transition: box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
+        #toolWindow {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+
+            width: 10%;
+            height: 10%;
+
+            border: 2px solid #000000;
+            box-shadow: 4px 4px 0 0 rgba(19, 22, 33, 100);
+            background-color: #F5F5DC;
+
+            z-index: 9999;
+
+            --top: 0px;
+            --left: 0px;
+
+            top: var(--top);
+            left: var(--left)
+        }
+
+        #draggableToolWindowArea {
+            width: 100%;
+            height: 20%;
+
+            border-bottom: 2px solid #000000;
+            background-color: #B2AC88;
+
+            margin: 0;
+        }
+
+        #actionButtonsHolder {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+
+            padding-top: 15px;
+            margin: 0;
+            width: 100%;
+        }
+
+        .actionButton {
+            height: 50px;
+            width: 50px;
+
+            background-color: #F5F5DC;
+            border: none;
+
+            padding: 0;
+            transition: scale 0.1s ease-in-out;
+        }
+
+        .actionButton img {
+            margin: 0;
+            image-rendering: pixelated;
+        }
+
         .buttonHover {
             background-color: #F5F5DC;
             box-shadow: 12px 12px 0 0 rgba(19, 22, 33, 100);
+        }
+
+        .actionButtonHover {
+            scale: 1.1;
         }
 
         .notClickableButton {
@@ -198,6 +261,18 @@
         <div id="buttonsHolder">
             <button class="waitingRoomButtons" style="margin-right: 10px; width: 5%" id="leaveButton"><i class="material-icons">logout</i></button>
             <button class="waitingRoomButtons" style="margin-left: 10px; width: 95%" id="startButton">START</button>
+        </div>
+    </div>
+
+    <div id="toolWindow">
+        <div id="draggableToolWindowArea"></div>
+        <div id="actionButtonsHolder">
+            <button id="moveActionButton" class="actionButton" type="button" style="margin-right: 10px">
+                <img src="../images/move_action_button.png">
+            </button>
+            <button id="hammerActionButton" class="actionButton" type="button" style="margin-left: 15px">
+                <img src="../images/hammer.png">
+            </button>
         </div>
     </div>
 
